@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { render, content } from '../.ssr/entry-server.js'
+import { render, content, orbitPages, ORBIT_BASE, orbitHeadScript } from '../.ssr/entry-server.js'
 
 const base = 'https://alifarzadjamali.github.io'
 const template = await readFile('dist/index.html', 'utf8')
@@ -33,6 +33,23 @@ for (const project of content.projects) {
     .replace('</head>', '<meta name="robots" content="noindex, nofollow" /></head>')
   await mkdir('dist/rig', { recursive: true })
   await writeFile('dist/rig/index.html', inject(html, render('rig')))
+}
+// ORBIT lab preview: its own identity (title, favicon, colours), kept out of search engines and the sitemap for now
+for (const page of orbitPages) {
+  const path = ORBIT_BASE + (page.slug ? `${page.slug}/` : '')
+  const url = base + path
+  const replaceMeta = (html, key, value) => html.replace(new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*("\\s*/>)`), (_, start, end) => start + escape(value) + end)
+  let html = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${escape(page.title)}</title>`)
+    .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
+    .replace(/<link rel="icon"[^>]*>/, '<link rel="icon" type="image/svg+xml" href="/orbit/favicon.svg" />')
+    .replace(/<meta name="theme-color" content="[^"]*"/, '<meta name="theme-color" content="#0B1A2C"')
+    .replace(/\s*<link rel="me"[^>]*>/g, '')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+  for (const [key, value] of Object.entries({ description: page.description, 'og:site_name': 'ORBIT Lab', 'og:title': page.title, 'og:description': page.description, 'og:url': url, 'og:image': `${base}/orbit/social-card.png`, 'og:image:alt': 'ORBIT: Observation of Reasoning Bias in Intelligent Technologies', 'twitter:title': page.title, 'twitter:description': page.description, 'twitter:image': `${base}/orbit/social-card.png` })) html = replaceMeta(html, key, value)
+  html = html.replace('</head>', () => `<meta name="robots" content="noindex, nofollow" /><script>${orbitHeadScript}</script></head>`)
+  await mkdir(`dist${path}`, { recursive: true })
+  await writeFile(`dist${path}index.html`, inject(html, render(`orbit:${page.key}`)))
 }
 const date = new Date().toISOString().slice(0, 10)
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path => `\n  <url><loc>${base}${path}</loc><lastmod>${date}</lastmod></url>`).join('')}\n</urlset>\n`)

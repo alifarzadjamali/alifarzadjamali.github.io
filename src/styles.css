@@ -704,3 +704,16 @@ html.egg-running{cursor:progress}
 @media(max-width:1000px){.rig-hero-inner{grid-template-columns:1fr}.rig-art{justify-self:start;width:min(100%,340px)}.rig-stats{grid-template-columns:1fr 1fr}.rig-grid{grid-template-columns:1fr 1fr}.rig-archive{grid-template-columns:1fr}}
 @media(max-width:640px){.rig-stats,.rig-grid{grid-template-columns:1fr}.rig-filter-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.rig-part,.rig-case .fan,.rig-case .noise,.footer-cursor{animation:none}}
+
+/* ---------- ORBIT lab link (header). Uses the lab's own colours, an exception to the four-colour palette ---------- */
+.orbit-launch{order:3;display:flex;align-items:center;gap:0;height:42px;padding:0 4px;border-radius:999px;color:var(--fg-2);transition:background .3s,gap .3s cubic-bezier(.7,0,.3,1),padding .3s cubic-bezier(.7,0,.3,1)}
+.header-inner>.nav{margin-left:auto}
+.orbit-launch-mark{display:block;width:34px;height:34px;flex:none;transition:transform .5s cubic-bezier(.2,.9,.25,1.3)}
+.orbit-launch-mark .orb-mark{width:100%;height:100%;overflow:visible}
+.orbit-launch .orb-ring{fill:var(--fg-1)}.orbit-launch .orb-arc{stroke:#17A58C}.orbit-launch .orb-dot{fill:#F0B429}
+.orbit-launch-label{max-width:0;overflow:hidden;white-space:nowrap;font-family:var(--font-code);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:max-width .35s cubic-bezier(.7,0,.3,1)}
+.orbit-launch:hover,.orbit-launch:focus-visible{background:#0B1A2C;gap:10px;padding:0 14px 0 4px;color:#F2F6FA}
+.orbit-launch:hover .orbit-launch-label,.orbit-launch:focus-visible .orbit-launch-label{max-width:90px}
+.orbit-launch:hover .orbit-launch-mark{transform:rotate(-25deg) scale(1.08)}
+.orbit-launch:hover .orb-dot{filter:drop-shadow(0 0 5px #F0B429)}
+@media(max-width:800px){.orbit-launch{order:0;margin-left:auto}.header-inner{gap:14px}}

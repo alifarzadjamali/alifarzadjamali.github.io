@@ -3,6 +3,7 @@ import { PixelLogo } from './PixelLogo'
 import { content, type Project } from './content'
 import { navigation } from './navigation'
 import { SiteFooter } from './SiteFooter'
+import { OrbitLaunch } from './OrbitLaunch'
 
 const slugOf = (project: Project) => project.repository.split('/').pop()!
 const pathOf = (project: Project) => `/projects/${slugOf(project)}/`
@@ -17,6 +18,7 @@ export function DetailHeader({ current = '#projects' }: { current?: string }) {
     <header className="site-header">
       <div className="container header-inner">
         <a className="wordmark" href="/" aria-label="Farzad Jamali, home"><PixelLogo className="wordmark-icon" /><span className="wordmark-text">ARZAD JAMALI</span></a>
+        <OrbitLaunch />
         <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}><span /><span /></button>
         <nav id="site-navigation" className={open ? 'nav nav-open' : 'nav'} aria-label="Primary navigation">
           {navigation.map(([label, href]) => <a key={href} href={`/${href}`} aria-current={href === current ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
