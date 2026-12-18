@@ -409,7 +409,7 @@ button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration
 .about-next{display:flex;justify-content:center;margin-top:72px;font-family:var(--font-code);font-size:11px;letter-spacing:.04em}
 .intro-about .about-next{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);margin:0}
 
-/* Intro → projects hand-off: the first project pins underneath the intro's last 40vh, then the intro turns transparent */
+/* Intro → projects transition: the first project pins underneath the intro's last 40vh, then the intro turns transparent */
 .intro-joined .projects-section{position:relative;z-index:1;padding-top:0}
 .intro-joined .projects-section .section-heading,.intro-joined .project-index{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .intro-joined .project-stories{margin-top:calc(-100svh - 40vh);--lead:100vh}
@@ -527,7 +527,7 @@ button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration
 .record-finale{justify-content:center}
 .record-finale .contact-section{flex:none;padding:32px 0}
 
-/* nav jump target for Projects (see App.tsx): section top normally; with the intro joined, just past the hand-off */
+/* nav jump target for Projects (see App.tsx): section top normally; with the intro joined, just past the transition */
 .projects-section{position:relative}
 .projects-anchor{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
 .intro-joined .projects-anchor{top:calc(50vh + 90px)}

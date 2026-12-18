@@ -264,7 +264,7 @@ function App() {
         <div className="container about-next"><a className="hero-scroll-link" href="#projects">LET'S HAVE A LOOK AT THE PROJECTS <span aria-hidden="true">↓</span></a></div></section>} />
 
         <section className="section projects-section" aria-labelledby="projects-title">
-          {/* jump target: with the intro joined it sits just past the hand-off, where project 01 is fully revealed */}
+          {/* jump target: with the intro joined it sits just past the transition, where project 01 is fully revealed */}
           <span className="projects-anchor" id="projects" />
           <div className="container"><SectionHeading id="projects-title" number="02" eyebrow="FEATURED PROJECTS" title="Selected work." description="A closer look at systems, methods, and the boundaries of what each project can claim." /><nav className="project-index" aria-label="Project index">{content.projects.map(project => <a key={project.number} href={`#project-${project.number}`}><span>{project.number}</span>{project.title}</a>)}</nav><ProjectStories enabled={storiesEnabled} fallback={<div className="project-list">{content.projects.map((project, index) => <div key={project.number}><ProjectCard project={project} index={index} /></div>)}</div>} /></div>
         </section>
