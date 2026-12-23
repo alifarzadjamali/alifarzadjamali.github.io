@@ -114,12 +114,12 @@ export const content: PortfolioContent = {
     },
     {
       number: '04', title: 'Fashion Compatibility Benchmark', category: 'Representation learning',
-      summary: 'A benchmark comparing frozen image representations for outfit compatibility prediction and fill-in-the-blank completion.',
-      detail: 'The comparison uses shared train-only preprocessing, PCA, symmetric pair features, and a logistic classifier across image representations.',
-      results: 'On Polyvore, contrastive vision-language models reached approximately 0.89 ROC-AUC compared with 0.69 for ResNet50.',
+      summary: 'A benchmark comparing 15 frozen image encoders for outfit compatibility prediction and fill-in-the-blank completion.',
+      detail: 'Encoders are compared on Polyvore, IQON3000 and POG with a protocol frozen before testing, shared train-only preprocessing, and the same pairwise classifiers. Expert and crowd choices from A100 give an external check.',
+      results: 'On Polyvore, the best encoder (SigLIP2-So400m) reached 0.93 ROC-AUC compared with 0.74 for ResNet-50 and 0.85 for DINOv3.',
       limitations: 'Fashion-specialised models were not consistently better; checkpoint comparisons do not isolate training data, architecture, or loss.',
       tags: ['CLIP', 'Representation learning', 'PCA', 'Evaluation'], repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark', visual: 'benchmark',
-      metric: { value: '0.89', label: 'ROC-AUC for contrastive vision-language models on Polyvore, vs 0.69 for ResNet50' },
+      metric: { value: '0.93', label: 'ROC-AUC for the best encoder on Polyvore, SigLIP2-So400m, vs 0.74 for ResNet-50' },
       stages: [
         { label: 'Extract', description: 'Extract features from frozen image representations.' },
         { label: 'Train', description: 'Fit preprocessing and a classifier using training data.' },
@@ -145,7 +145,7 @@ export const content: PortfolioContent = {
       label: 'Delivered & research',
       items: [
         { title: 'Evidence-based fashion recommender', summary: 'MPhil research: CLIP retrieval, reranking with source-linked rules, and explanations checked against the rule trace.', repository: 'https://github.com/alifarzadjamali/evidence-based-fashion-recommender' },
-        { title: 'Fashion compatibility benchmark', summary: 'Frozen visual representations compared for outfit compatibility on Polyvore, IQON3000 and a human-rated set. Paper under peer review.', repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark' },
+        { title: 'Fashion compatibility benchmark', summary: '15 frozen image encoders compared for outfit compatibility on Polyvore, IQON3000 and POG, with a human-rated check. Paper under peer review.', repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark' },
         { title: 'Recommender lab', summary: 'Public rebuild of the platform delivered to World Privilege Plus: three recommenders compared on open data and a FastAPI service with Docker and metrics.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
         { title: 'LLM output homogenization', summary: 'Do model answers vary less than human answers? Five models, four datasets, paired permutation tests.', repository: 'https://github.com/alifarzadjamali/LLM-output-homogenization' },
       ],
