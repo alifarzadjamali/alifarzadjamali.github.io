@@ -22,6 +22,7 @@ const quickNavItems = [
       ...(href === '#contact' ? ['email', content.emailAddress] : []),
     ].join(' ').toLowerCase(),
   })),
+  { label: 'All projects', href: '/projects/', searchText: content.allProjects.flatMap(group => [group.label, ...group.items.map(item => item.title)]).join(' ').toLowerCase() },
   { label: 'View CV', href: content.cv.href, searchText: 'cv resume curriculum vitae' },
   ...content.projects.map(project => ({
     label: project.title,
@@ -266,7 +267,7 @@ function App() {
         <section className="section projects-section" aria-labelledby="projects-title">
           {/* jump target: with the intro joined it sits just past the transition, where project 01 is fully revealed */}
           <span className="projects-anchor" id="projects" />
-          <div className="container"><SectionHeading id="projects-title" number="02" eyebrow="FEATURED PROJECTS" title="Selected work." description="A closer look at systems, methods, and the boundaries of what each project can claim." /><nav className="project-index" aria-label="Project index">{content.projects.map(project => <a key={project.number} href={`#project-${project.number}`}><span>{project.number}</span>{project.title}</a>)}</nav><ProjectStories enabled={storiesEnabled} fallback={<div className="project-list">{content.projects.map((project, index) => <div key={project.number}><ProjectCard project={project} index={index} /></div>)}</div>} /></div>
+          <div className="container"><SectionHeading id="projects-title" number="02" eyebrow="FEATURED PROJECTS" title="Selected work." description="A closer look at systems, methods, and the boundaries of what each project can claim." /><nav className="project-index" aria-label="Project index">{content.projects.map(project => <a key={project.number} href={`#project-${project.number}`}><span>{project.number}</span>{project.title}</a>)}</nav><ProjectStories enabled={storiesEnabled} fallback={<div className="project-list">{content.projects.map((project, index) => <div key={project.number}><ProjectCard project={project} index={index} /></div>)}<a className="text-link" href="/projects/">All projects</a></div>} /></div>
         </section>
 
         <RecordSection stories={storiesEnabled} finale={inStage => <>

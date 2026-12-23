@@ -17,6 +17,8 @@ export type Project = {
   metric?: { value: string; label: string }
 }
 
+export type ProjectGroup = { label: string; items: { title: string; summary: string; repository: string }[] }
+
 export type PortfolioContent = {
   name: string
   emailAddress: string
@@ -27,6 +29,8 @@ export type PortfolioContent = {
   about: string[]
   focus: { label: string; href: string }[]
   projects: Project[]
+  /** Every public project, grouped as on the GitHub profile; shown on /projects/. */
+  allProjects: ProjectGroup[]
   research: { heading: string; description: string; note: string; items: { tag: string; title: string; meta: string; tone: 'red' | 'cyan' | 'plain'; href?: string }[] }
   record: Record<'years' | 'members' | 'students' | 'degrees' | 'countries', { value: string; label: string; title?: string }>
   experience: { title: string; organization: string; description: string }[]
@@ -133,6 +137,35 @@ export const content: PortfolioContent = {
         { label: 'Prepare', description: 'Sample prompts and responses from multiple datasets.' },
         { label: 'Embed', description: 'Represent responses with text embeddings.' },
         { label: 'Compare', description: 'Measure diversity and similarity with statistical checks.' },
+      ],
+    },
+  ],
+  allProjects: [
+    {
+      label: 'Delivered & research',
+      items: [
+        { title: 'Evidence-based fashion recommender', summary: 'MPhil research: CLIP retrieval, reranking with source-linked rules, and explanations checked against the rule trace.', repository: 'https://github.com/alifarzadjamali/evidence-based-fashion-recommender' },
+        { title: 'Fashion compatibility benchmark', summary: 'Frozen visual representations compared for outfit compatibility on Polyvore, IQON3000 and a human-rated set. Paper under peer review.', repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark' },
+        { title: 'Recommender lab', summary: 'Public rebuild of the platform delivered to World Privilege Plus: three recommenders compared on open data and a FastAPI service with Docker and metrics.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
+        { title: 'LLM output homogenization', summary: 'Do model answers vary less than human answers? Five models, four datasets, paired permutation tests.', repository: 'https://github.com/alifarzadjamali/LLM-output-homogenization' },
+      ],
+    },
+    {
+      label: 'Vision & robotics',
+      items: [
+        { title: 'Vision-guided robotic sorting', summary: 'YOLO oriented boxes, DINOv3 and ORB identification, and a simulated KUKA arm that sorts cards into accept, review and reject bins.', repository: 'https://github.com/alifarzadjamali/vision-guided-robotic-sorting' },
+        { title: 'Industrial fabric defect inspection', summary: 'U-Net defect segmentation with a locked holdout, connected to a simulated conveyor reject station.', repository: 'https://github.com/alifarzadjamali/industrial-fabric-defect-inspection' },
+        { title: 'Floor-plan document intelligence', summary: 'SegFormer segmentation and Tesseract OCR that turn floor plans into structured building data.', repository: 'https://github.com/alifarzadjamali/floor-plan-document-intelligence' },
+        { title: 'Dual-axis solar tracker', summary: 'Python reconstruction of a published tracker: solar geometry, drive sizing, PI control and energy simulation.', repository: 'https://github.com/alifarzadjamali/dual-axis-solar-tracker' },
+      ],
+    },
+    {
+      label: 'LLM, RAG & agents',
+      items: [
+        { title: 'Agentic document RAG', summary: 'LangGraph agent with a retry budget, grounding check, memory, an MCP server and an evaluation gate in CI.', repository: 'https://github.com/alifarzadjamali/agentic-document-rag' },
+        { title: 'Fashion GraphRAG agents', summary: 'A supervisor and worker agents over a styling knowledge graph, with graph, vector and hybrid retrieval compared.', repository: 'https://github.com/alifarzadjamali/fashion-graphrag-agents' },
+        { title: 'Supplier catalogue intelligence', summary: 'Products, prices and delivery terms from spreadsheets, PDFs and scans, each value linked to its source.', repository: 'https://github.com/alifarzadjamali/supplier-catalog-intelligence' },
+        { title: 'Practical VLM fine-tuning', summary: 'Five lessons on adapting Qwen2-VL to a custom image domain with QLoRA.', repository: 'https://github.com/alifarzadjamali/practical-vlm-finetuning' },
       ],
     },
   ],

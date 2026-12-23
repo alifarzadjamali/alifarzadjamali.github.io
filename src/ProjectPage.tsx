@@ -114,7 +114,7 @@ export function ProjectPage({ project }: { project: Project }) {
             <a className="record-tile detail-step" href={pathOf(prev)}><em>PREVIOUS · {prev.number}</em><b>{prev.title}</b></a>
             <a className="record-tile detail-step is-next" href={pathOf(next)} style={{ '--accent': 'var(--brand-red)' } as CSSProperties}><em>NEXT PROJECT · {next.number}</em><b>{next.title}</b></a>
           </nav>
-          <a className="text-link detail-all" href="/#projects">All projects on the home page</a>
+          <a className="text-link detail-all" href="/projects/">All projects</a>
         </div>
       </section>
     </main>

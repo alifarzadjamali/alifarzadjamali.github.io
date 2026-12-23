@@ -131,6 +131,7 @@ function ProjectLayer({ project, index, active, onFail, wrapper }: { project: Pr
           <div className="project-story-links">
             <a className="text-link" href={`/projects/${slug}/`} onClick={tagShared}>Read project details</a>
             <a className="text-link" href={project.repository} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} repository (opens in a new tab)`}>Repository</a>
+            <a className="text-link" href="/projects/">All projects</a>
           </div>
         </div>
         <div ref={stageRef} className="project-story-stage" aria-hidden="true" />

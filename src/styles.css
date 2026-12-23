@@ -717,3 +717,11 @@ html.egg-running{cursor:progress}
 .orbit-launch:hover .orbit-launch-mark{transform:rotate(-25deg) scale(1.08)}
 .orbit-launch:hover .orb-dot{filter:drop-shadow(0 0 5px #F0B429)}
 @media(max-width:800px){.orbit-launch{order:0;margin-left:auto}.header-inner{gap:14px}}
+
+/* ---------- /projects/: every public project, grouped ---------- */
+.record-grid.all-projects{grid-template-columns:repeat(3,1fr)}
+.all-project{display:grid;gap:8px;padding:18px 0;border-top:1px solid var(--fg-7)}
+.all-project h3{margin:0;font-size:18px;line-height:1.25;font-weight:800}
+.all-project p{margin:0;font-size:15px;line-height:1.55;color:var(--fg-3)}
+.all-project>div{display:flex;flex-wrap:wrap;gap:18px}
+@media(max-width:1000px){.record-grid.all-projects{grid-template-columns:1fr}}

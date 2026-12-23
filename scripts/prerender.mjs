@@ -22,6 +22,17 @@ for (const project of content.projects) {
   await mkdir(`dist/projects/${slug}`, { recursive: true })
   await writeFile(`dist/projects/${slug}/index.html`, inject(html, render(slug)))
 }
+{
+  const url = `${base}/projects/`
+  const title = 'All projects — Ali (Farzad) Jamali'
+  const description = 'Computer vision, robotics, LLM, RAG and recommender projects by Ali (Farzad) Jamali, with methods, results and limits.'
+  const replaceMeta = (html, key, value) => html.replace(new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*("\\s*/>)`), (_, start, end) => start + escape(value) + end)
+  let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`).replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
+  for (const [key, value] of Object.entries({ description, 'og:title': title, 'og:description': description, 'og:url': url, 'twitter:title': title, 'twitter:description': description })) html = replaceMeta(html, key, value)
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+  await writeFile('dist/projects/index.html', inject(html, render('projects')))
+  paths.push('/projects/')
+}
 // easter egg: /rig/ is built like any page but kept out of search engines and the sitemap
 {
   const title = 'HYPERION — the rig'
