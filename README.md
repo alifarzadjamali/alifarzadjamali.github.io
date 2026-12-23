@@ -1,4 +1,4 @@
-# Ali (Farzad) Jamali ? portfolio
+# Ali (Farzad) Jamali - portfolio
 
 Live site: https://alifarzadjamali.github.io/
 

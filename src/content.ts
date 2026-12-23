@@ -48,7 +48,7 @@ export const content: PortfolioContent = {
   intro: 'I design AI that sees, reads and explains itself: systems tested on real data, honest about their limits, and built to be trusted.',
   about: [
     "I'm Ali, but everyone calls me Farzad, so you'll often see me as Farzad Jamali. I work across applied computer vision, conversational AI and trustworthy AI systems. My projects move from data and models, through evaluation, to scalable commercial use.",
-    "I'm also an MPhil researcher in Computer Science & Artificial Intelligence at the University of Salford, working on research that helps people use AI more effectively and with more trust.",
+    "I also do research in Computer Science & Artificial Intelligence at the University of Salford, where I submitted my MPhil thesis in November 2026. The aim is to help people use AI more effectively and with more trust.",
   ],
   focus: [
     { label: 'Computer Vision', href: '#project-03' },
@@ -143,16 +143,15 @@ export const content: PortfolioContent = {
     items: [
       { tag: 'MPhil thesis', title: 'Evidence-constrained multimodal fashion recommendation', meta: 'University of Salford · a recommender that explains its choices and checks them against a knowledge base', tone: 'red' },
       { tag: 'Published', title: 'Experimental evaluation of the open-loop control method for a dual-axis solar tracker', meta: 'Modares Mechanical Engineering · 23(02) · 2023', tone: 'cyan', href: 'https://doi.org/10.52547/mme.23.2.127' },
-      // TODO: real titles for the two papers in progress
-      { tag: 'In progress', title: 'Fashion compatibility benchmark: frozen visual representations', meta: 'Paper in preparation', tone: 'plain' },
-      { tag: 'In progress', title: 'LLM output homogenization across datasets', meta: 'Paper in preparation', tone: 'plain' },
+      { tag: 'Under review', title: 'Fashion compatibility benchmark: frozen visual representations', meta: 'Paper under peer review', tone: 'plain' },
+      { tag: 'In progress', title: 'LLM output homogenization across datasets', meta: 'Manuscript in preparation', tone: 'plain' },
     ],
   },
   record: {
     years: { value: '10+', label: 'years across engineering, data and AI' },
     members: { value: '4M+', label: 'members served by the recommendation platform I built' },
     students: { value: '80+', title: 'Deep Learning students', label: 'Taught in workshops as an Hourly Paid Academic, University of Salford' },
-    degrees: { value: '3', title: 'Degrees', label: 'BSc · MSc · MPhil' },
+    degrees: { value: '3', title: 'Degrees', label: 'BSc · MSc · MPhil (pending)' },
     countries: { value: '2', title: 'Countries', label: 'Iran · UK' },
   },
   experience: [
@@ -163,7 +162,7 @@ export const content: PortfolioContent = {
     { title: 'Mechanical Design & Simulation Intern', organization: 'SAIPA Corp. · 2014', description: 'Produced manufacturing drawings for jigs and fixtures and assisted with mechanical design and simulation.' },
   ],
   education: [
-    { title: 'MPhil, Computer Science & Artificial Intelligence', organization: 'University of Salford', dates: 'MPhil awarded · MPhil researcher' },
+    { title: 'MPhil, Computer Science & Artificial Intelligence', organization: 'University of Salford', dates: '2025–2026 · thesis submitted, degree pending' },
     { title: 'MSc, Mechanical Engineering — Dynamics, Control & Vibrations', organization: 'Shahid Beheshti University', dates: '2016–2019' },
     { title: 'BSc, Mechanical Engineering', organization: 'Semnan University', dates: '2012–2016' },
   ],
