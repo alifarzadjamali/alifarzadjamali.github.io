@@ -146,7 +146,7 @@ export const content: PortfolioContent = {
       items: [
         { title: 'Evidence-based fashion recommender', summary: 'MPhil research: CLIP retrieval, reranking with source-linked rules, and explanations checked against the rule trace.', repository: 'https://github.com/alifarzadjamali/evidence-based-fashion-recommender' },
         { title: 'Fashion compatibility benchmark', summary: '15 frozen image encoders compared for outfit compatibility on Polyvore, IQON3000 and POG, with a human-rated check. Paper under peer review.', repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark' },
-        { title: 'Recommender lab', summary: 'Public rebuild of the platform delivered to World Privilege Plus: three recommenders compared on open data and a FastAPI service with Docker and metrics.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
+        { title: 'Recommender lab', summary: 'I rebuilt my World Privilege Plus recommender on public shopping data so you can compare three models and try the FastAPI service.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
         { title: 'LLM output homogenization', summary: 'Do model answers vary less than human answers? Five models, four datasets, paired permutation tests.', repository: 'https://github.com/alifarzadjamali/LLM-output-homogenization' },
       ],
     },
@@ -188,7 +188,7 @@ export const content: PortfolioContent = {
     countries: { value: '2', title: 'Countries', label: 'Iran · UK' },
   },
   experience: [
-    { title: 'Recommendation & Analytics Platform', organization: 'World Privilege Plus · 2025–2026', description: 'Independently built a deep learning based, semantic-aware recommendation and analytics platform for a rewards business with over 4 million members. Used Python and FastAPI for data processing, model training and real-time predictions, with DuckDB and Parquet for analytics.' },
+    { title: 'Recommendation & Analytics Platform', organization: 'World Privilege Plus · 2025–2026', description: 'Built a personalised AI recommender system and analytics platform for a rewards business with over 4 million members. Used Python and FastAPI for data processing, model training and real-time predictions, with DuckDB and Parquet for analytics.' },
     { title: 'Data Analyst', organization: 'Nilper · Sep 2023–Sep 2025', description: 'Analysed sales, product and quality data and built dashboards for operational decisions.' },
     { title: 'Data Analyst', organization: 'Solico Group · Sep 2021–Mar 2023', description: 'Automated KPI reports and analysed consumer, campaign and product category data.' },
     { title: 'Mechanical Engineer', organization: 'Padideh Sanat Ouj Co. · 2019', description: 'Designed and analysed components for hydrotest and hydroforming equipment.' },
