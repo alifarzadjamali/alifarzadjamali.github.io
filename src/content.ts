@@ -65,8 +65,8 @@ export const content: PortfolioContent = {
       title: 'Evidence-based fashion recommender',
       category: 'Multimodal recommendation',
       summary: 'Image and product-text embeddings retrieve fashion items; source-linked styling rules rerank results and support generated explanations.',
-      detail: 'The repository includes evidence traces, claim-support checks, and paired evaluation of recommendation and explanation variants.',
-      results: 'Across 1,000 test cases, supplying the exact rule trace raised trace-supported claims by 21 percentage points (95% CI 19.7 to 22.4); reranking did not improve retrieval metrics.',
+      detail: 'The public repository includes the rules and code to generate paired explanations and check their claims. Each run writes its evidence traces locally.',
+      results: 'In my thesis experiment across 1,000 test cases, supplying the exact rule trace raised trace-supported claims by 21 percentage points (95% CI 19.7 to 22.4); reranking did not improve retrieval metrics.',
       limitations: 'The rule set has finite coverage, and automated support labels need human validation.',
       tags: ['CLIP', 'Retrieval', 'Reranking', 'Grounded explanations'],
       repository: 'https://github.com/alifarzadjamali/evidence-based-fashion-recommender',
@@ -146,14 +146,14 @@ export const content: PortfolioContent = {
       items: [
         { title: 'Evidence-based fashion recommender', summary: 'MPhil research: CLIP retrieval, reranking with source-linked rules, and explanations checked against the rule trace.', repository: 'https://github.com/alifarzadjamali/evidence-based-fashion-recommender' },
         { title: 'Fashion compatibility benchmark', summary: '15 frozen image encoders compared for outfit compatibility on Polyvore, IQON3000 and POG, with a human-rated check. Paper under peer review.', repository: 'https://github.com/alifarzadjamali/fashion-compatibility-benchmark' },
-        { title: 'Recommender lab', summary: 'I rebuilt my World Privilege Plus recommender on public shopping data so you can compare three models and try the FastAPI service.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
+        { title: 'Recommender lab', summary: 'I delivered a personalised AI recommender to World Privilege Plus. The public lab compares three models on Retailrocket shopping events and serves the hybrid baseline through FastAPI.', repository: 'https://github.com/alifarzadjamali/wpp-recommender-lab' },
         { title: 'LLM output homogenization', summary: 'Do model answers vary less than human answers? Five models, four datasets, paired permutation tests.', repository: 'https://github.com/alifarzadjamali/LLM-output-homogenization' },
       ],
     },
     {
       label: 'Vision & robotics',
       items: [
-        { title: 'Vision-guided robotic sorting', summary: 'YOLO oriented boxes, DINOv3 and ORB identification, and a simulated KUKA arm that sorts cards into accept, review and reject bins.', repository: 'https://github.com/alifarzadjamali/vision-guided-robotic-sorting' },
+        { title: 'Vision-guided robotic sorting', summary: 'A simulated arm picked and placed all 36 cards. Condition checks sent 18 to the wrong bin.', repository: 'https://github.com/alifarzadjamali/vision-guided-robotic-sorting' },
         { title: 'Industrial fabric defect inspection', summary: 'U-Net defect segmentation with a locked holdout, connected to a simulated conveyor reject station.', repository: 'https://github.com/alifarzadjamali/industrial-fabric-defect-inspection' },
         { title: 'Floor-plan document intelligence', summary: 'SegFormer segmentation and Tesseract OCR that turn floor plans into structured building data.', repository: 'https://github.com/alifarzadjamali/floor-plan-document-intelligence' },
         { title: 'Dual-axis solar tracker', summary: 'Python reconstruction of a published tracker: solar geometry, drive sizing, PI control and energy simulation.', repository: 'https://github.com/alifarzadjamali/dual-axis-solar-tracker' },
@@ -162,7 +162,7 @@ export const content: PortfolioContent = {
     {
       label: 'LLM, RAG & agents',
       items: [
-        { title: 'Agentic document RAG', summary: 'LangGraph agent with a retry budget, grounding check, memory, an MCP server and an evaluation gate in CI.', repository: 'https://github.com/alifarzadjamali/agentic-document-rag' },
+        { title: 'Agentic document RAG', summary: 'A PDF question-answering agent with page citations. In the second evaluation run it answered 19 of 27 answerable questions.', repository: 'https://github.com/alifarzadjamali/agentic-document-rag' },
         { title: 'Fashion GraphRAG agents', summary: 'A supervisor and worker agents over a styling knowledge graph, with graph, vector and hybrid retrieval compared.', repository: 'https://github.com/alifarzadjamali/fashion-graphrag-agents' },
         { title: 'Supplier catalogue intelligence', summary: 'Products, prices and delivery terms from spreadsheets, PDFs and scans, each value linked to its source.', repository: 'https://github.com/alifarzadjamali/supplier-catalog-intelligence' },
         { title: 'Practical VLM fine-tuning', summary: 'Five lessons on adapting Qwen2-VL to a custom image domain with QLoRA.', repository: 'https://github.com/alifarzadjamali/practical-vlm-finetuning' },
